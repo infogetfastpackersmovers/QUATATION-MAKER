@@ -1,0 +1,370 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #F3F4F6;
+    color: #1F2937;
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Editor Pane --- */
+.editor-pane {
+    width: 40%;
+    min-width: 400px;
+    background-color: #FFFFFF;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.header {
+    background: linear-gradient(135deg, #4F46E5, #3B82F6);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.header p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-top: 0.5rem;
+}
+
+.dynamic-form {
+    padding: 2rem;
+    flex: 1;
+}
+
+.form-section {
+    margin-bottom: 2rem;
+    background: #F9FAFB;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #E5E7EB;
+}
+
+.form-section h2 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: #374151;
+    border-bottom: 2px solid #E5E7EB;
+    padding-bottom: 0.5rem;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.input-group.full-width {
+    grid-column: span 2;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4B5563;
+}
+
+.input-group input {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #4F46E5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-bottom: 2rem;
+}
+
+.btn {
+    flex: 1;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn.primary {
+    background-color: #4F46E5;
+    color: white;
+}
+
+.btn.primary:hover {
+    background-color: #4338CA;
+}
+
+.btn.secondary {
+    background-color: #10B981;
+    color: white;
+}
+
+.btn.secondary:hover {
+    background-color: #059669;
+}
+
+
+/* --- Preview Pane --- */
+.preview-pane {
+    flex: 1;
+    background-color: #E5E7EB;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.a4-container {
+    width: 210mm;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    padding: 15mm;
+    position: relative;
+    font-family: 'Times New Roman', serif;
+    color: #000;
+}
+
+.quote-header {
+    display: flex;
+    align-items: center;
+    border-bottom: 3px solid #000;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.logo-container {
+    width: 150px;
+}
+
+.logo-container img {
+    max-width: 140px;
+    max-height: 80px;
+}
+
+.company-details {
+    flex: 1;
+    text-align: right;
+}
+
+.company-title {
+    color: red;
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 5px;
+}
+
+.company-details p {
+    font-size: 13px;
+    margin: 2px 0;
+    margin-left: auto;
+    word-wrap: break-word;
+}
+
+.quote-title-bar {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.quote-title-bar h3 {
+    display: inline-block;
+    border: 1px solid #000;
+    padding: 5px 20px;
+    font-size: 18px;
+    background-color: #f8f8f8;
+}
+
+.quote-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.route-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f1f1f1;
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.route-icon {
+    font-size: 20px;
+    color: #666;
+}
+
+.quote-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.quote-table th, .quote-table td {
+    border: 1px solid #000;
+    padding: 8px 12px;
+}
+
+.quote-table th {
+    background-color: #f1f1f1;
+}
+
+.grand-total-row th, .grand-total-row td {
+    font-size: 16px;
+    background-color: #e8e8e8;
+}
+
+.bank-info {
+    border: 1px solid #000;
+    padding: 15px;
+    font-size: 13px;
+    margin-bottom: 40px;
+    width: 60%;
+}
+
+.bank-info h4 {
+    margin-bottom: 10px;
+    text-decoration: underline;
+}
+
+.signature-section {
+    text-align: right;
+    margin-top: 50px;
+}
+
+.sig-box {
+    display: inline-block;
+    text-align: center;
+    border-top: 1px solid #000;
+    padding-top: 10px;
+    min-width: 200px;
+}
+
+/* Mobile Toggle Styles */
+.mobile-preview-toggle {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    background: #4F46E5;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+    cursor: pointer;
+}
+
+/* --- Responsive Media Queries --- */
+@media (max-width: 950px) {
+    .mobile-preview-toggle {
+        display: block;
+    }
+
+    body {
+        overflow: auto;
+    }
+
+    .app-container {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .editor-pane {
+        width: 100%;
+        min-width: 100%;
+        overflow-y: visible;
+        box-shadow: none;
+        border-bottom: 2px solid #D1D5DB;
+    }
+
+    /* Hide preview by default on mobile */
+    .preview-pane {
+        display: none;
+        width: 100%;
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding: 1rem;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 9998;
+        background: #E5E7EB;
+    }
+
+    /* Class to show preview on mobile */
+    .show-preview .preview-pane {
+        display: flex;
+    }
+
+    .a4-container {
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .input-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .input-group.full-width {
+        grid-column: span 1;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Fast Packers & Movers - Quotation Maker</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Excel Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Mobile Toggle Button -->
+    <button class="mobile-preview-toggle" onclick="togglePreview()">
+        <span id="toggle-text">View Preview</span>
+    </button>
+
+    <div class="app-container">
+        <!-- Input Form Section -->
+        <main class="editor-pane">
+            <div class="header">
+                <h1>Quotation Maker</h1>
+                <p>Generate professional quotes in seconds.</p>
+            </div>
+            
+            <form id="quotation-form" class="dynamic-form">
+                <section class="form-section">
+                    <h2>Client Details</h2>
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label>Quote No.</label>
+                            <input type="text" id="quoteNo" placeholder="QT-2026-001">
+                        </div>
+                        <div class="input-group">
+                            <label>Date</label>
+                            <input type="date" id="quoteDate">
+                        </div>
+                        <div class="input-group full-width">
+                            <label>Company Address</label>
+                            <input type="text" id="companyAddress" value="2B-55, Daulatpur, Pandeypur, Varanasi" placeholder="Regd. Office Address">
+                        </div>
+                        <div class="input-group">
+                            <label>Company Website</label>
+                            <input type="text" id="companyWebsite" value="www.getfastpackermover.in" placeholder="Website URL">
+                        </div>
+                        <div class="input-group">
+                            <label>Company Email</label>
+                            <input type="email" id="companyEmail" value="getfastpackermover@gmail.com" placeholder="Contact Email">
+                        </div>
+                        <div class="input-group full-width">
+                            <label>Client Name</label>
+                            <input type="text" id="clientName" placeholder="Client Full Name">
+                        </div>
+                        <div class="input-group">
+                            <label>From (Origin)</label>
+                            <input type="text" id="originCity" placeholder="e.g. Azamgarh">
+                        </div>
+                        <div class="input-group">
+                            <label>To (Destination)</label>
+                            <input type="text" id="destCity" placeholder="e.g. Surat">
+                        </div>
+                        <div class="input-group full-width">
+                            <label>Phone Number</label>
+                            <input type="text" id="clientPhone" placeholder="+91 XXXXX XXXXX">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="form-section">
+                    <h2>Charges</h2>
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label>Packing Charges</label>
+                            <input type="number" id="chargePacking" value="0" min="0" oninput="calculateTotal()">
+                        </div>
+                        <div class="input-group">
+                            <label>Loading Charges</label>
+                            <input type="number" id="chargeLoading" value="0" min="0" oninput="calculateTotal()">
+                        </div>
+                        <div class="input-group">
+                            <label>Transportation</label>
+                            <input type="number" id="chargeTransport" value="0" min="0" oninput="calculateTotal()">
+                        </div>
+                        <div class="input-group">
+                            <label>Unloading Charges</label>
+                            <input type="number" id="chargeUnloading" value="0" min="0" oninput="calculateTotal()">
+                        </div>
+                        <div class="input-group">
+                            <label>Unpacking Charges</label>
+                            <input type="number" id="chargeUnpacking" value="0" min="0" oninput="calculateTotal()">
+                        </div>
+                        <div class="input-group">
+                            <label>Insurance Charges</label>
+                            <input type="number" id="chargeInsurance" value="0" min="0" oninput="calculateTotal()">
+                        </div>
+                        <div class="input-group">
+                            <label>GST (%)</label>
+                            <input type="number" id="taxGst" value="18" min="0" oninput="calculateTotal()">
+                        </div>
+                        <div class="input-group">
+                            <label>Discount</label>
+                            <input type="number" id="discountAmount" value="0" min="0" oninput="calculateTotal()">
+                        </div>
+                    </div>
+                </section>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn primary" onclick="downloadPDF()">Download as PDF</button>
+                    <button type="button" class="btn secondary" onclick="downloadExcel()">Download as Excel</button>
+                </div>
+            </form>
+        </main>
+
+        <!-- Live Preview Section -->
+        <aside class="preview-pane">
+            <div id="printable-quote" style="width: 210mm;">
+                <div class="a4-container">
+                <!-- Quotation Header -->
+                <div class="quote-header">
+                    <div class="logo-container">
+                        <img src="download.jpeg" alt="Company Logo" class="logo" onerror="this.src='https://via.placeholder.com/150x80?text=LOGO'">
+                    </div>
+                    <div class="company-details">
+                        <h2 class="company-title">GET FAST PACKERS AND MOVERS</h2>
+                        <p><strong>Regd. Office Address:</strong> <span id="prevCompanyAddress">2B-55, Daulatpur, Pandeypur, Varanasi</span></p>
+                        <p><strong>Website:</strong> <span id="prevCompanyWebsite">www.getfastpackermover.in</span></p>
+                        <p><strong>Email:</strong> <span id="prevCompanyEmail">getfastpackermover@gmail.com</span></p>
+                    </div>
+                </div>
+
+                <div class="quote-title-bar">
+                    <h3>QUOTATION</h3>
+                </div>
+
+                <!-- Quotation Meta -->
+                <div class="quote-meta">
+                    <div class="meta-col">
+                        <p><strong>Quote No:</strong> <span id="prevQuoteNo">QT-YYYY-XXXX</span></p>
+                        <p><strong>Date:</strong> <span id="prevQuoteDate">DD/MM/YYYY</span></p>
+                    </div>
+                    <div class="meta-col text-right">
+                        <p><strong>Client Name:</strong> <span id="prevClientName">John Doe</span></p>
+                        <p><strong>Phone:</strong> <span id="prevClientPhone">+91 XXXXX XXXXX</span></p>
+                    </div>
+                </div>
+
+                <div class="route-details">
+                    <div class="route-box">
+                        <strong>From:</strong> <span id="prevOriginCity">Azamgarh</span>
+                    </div>
+                    <div class="route-icon">➔</div>
+                    <div class="route-box">
+                        <strong>To:</strong> <span id="prevDestCity">Surat</span>
+                    </div>
+                </div>
+
+                <!-- Quotation Table -->
+                <table class="quote-table">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Description of Charges</th>
+                            <th class="text-right">Amount (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="charges-tbody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2" class="text-right"><strong>Subtotal:</strong></td>
+                            <td class="text-right"><strong id="prevSubtotal">₹ 0</strong></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" class="text-right">GST (<span id="prevGstPercent">18</span>%):</td>
+                            <td class="text-right"><span id="prevGstAmount">₹ 0</span></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" class="text-right">Discount:</td>
+                            <td class="text-right"><span id="prevDiscountAmount">₹ 0</span></td>
+                        </tr>
+                        <tr class="grand-total-row">
+                            <td colspan="2" class="text-right"><strong>Grand Total:</strong></td>
+                            <td class="text-right"><strong id="prevTotal">₹ 0</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <!-- Bank Info -->
+                <div class="bank-info">
+                    <h4>Bank Details</h4>
+                    <p><strong>Account Name:</strong> GET FAST PACKERS AND MOVERS</p>
+                    <p><strong>Bank:</strong> Punjab National Bank</p>
+                    <p><strong>Account No:</strong> 4141002100010420</p>
+                    <p><strong>IFSC Code:</strong> PUNB0414100</p>
+                </div>
+
+                <div class="signature-section">
+                    <div class="sig-box">
+                        <img src="WhatsApp Image 2026-04-08 at 1.11.48 PM.jpeg" alt="Digital Signature" style="max-height: 50px; display: block; margin: 0 auto 5px;">
+                        <p>Authorised Signatory</p>
+                    </div>
+                </div>
+            </div> <!-- End First Page -->
+
+            <div class="html2pdf__page-break"></div>
+
+            <div class="a4-container" style="margin-top: 1rem;">
+                <h3 style="text-align: center; text-decoration: underline; margin-bottom: 20px;">TERMS AND CONDITIONS</h3>
+                <ul style="font-size: 14px; line-height: 1.6; margin-left: 20px;">
+                    <li>1. We do not undertake Electrical, Carpentry & plumber job. We will provide on the basis of availability and will be charged extra.</li>
+                    <li>2. Please be noted while carrier risk, no individual policy/receipt, from insurance company, will be given.</li>
+                    <li>3. We request you to pay us 20% as a booking amount and 80% at the loading point. If required we also provide STORAGE FACILITY to our customers at very nominal charges i.e. Rs.250/- per day, but Loading, unloading and local delivery will be charged extra.</li>
+                    <li>4. Car should have at least 20 liters of petrol/Diesel.</li>
+                    <li>5. If there is any extra packing of any extra articles other than article list, we will charge extra accordingly.</li>
+                    <li>6. We would be thankful, if you could give us intimation of 3-4 days in advance to start the packing of your valued articles.</li>
+                    <li>7. We will charge extra for any extra services other than above mentioned services.</li>
+                    <li>8. If you will call our packers on second day for your convenience, additional charges on A/C of convenience of packers and cartage will be applicable.</li>
+                    <li>9.We or our agent shall be exempted for any kind of loss damage done due to accident , pilferage, fire , rain , collision or any other road ricer hazard or any natural calamity .so to avoid loss or damage we advise you to insure your consignment covering all risK.</li>
+                    <li>10. Please keep your cash/jewellery in your lock / safe custody.</li>
+                </ul>
+                
+                <div style="margin-top: 50px; font-size: 14px; line-height: 1.6;">
+                    <p><strong>11. Cheque Prepared by M/s – GETFAST PACKERS AND MOVERS .</strong></p>
+                    <p><strong>Account no.:- 4141002100010420. IFSC Code :- PUNB0414100</strong></p>
+                </div>
+            </div> <!-- End T&C Page -->
+            </div> <!-- End Printable Wrapper -->
+        </aside>
+    </div>
+
+    <!-- Main JS -->
+    <script src="script.js"></script>
+</body>
+</html>
